@@ -1,0 +1,24 @@
+import { Request, Response, NextFunction } from 'express';
+export declare const handleValidationErrors: (req: Request, res: Response, next: NextFunction) => void;
+export declare const validateEmail: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateBulkEmail: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateTemplate: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateTemplateUpdate: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateProvider: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateProviderConfig: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateId: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateName: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateEmailParam: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateToken: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validatePagination: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateSearch: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateDateRange: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateTemplateTest: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateTemplateSyntax: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateScheduleEmail: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateRetryEmail: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateCancelEmail: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateTracking: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateLinkTracking: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+export declare const validateCustomEvent: (((req: Request, res: Response, next: NextFunction) => void) | import("express-validator").ValidationChain)[];
+//# sourceMappingURL=validation.d.ts.map

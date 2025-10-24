@@ -1,0 +1,1 @@
+{"version":3,"file":"templateRoutes.d.ts","sourceRoot":"","sources":["../../src/routes/templateRoutes.ts"],"names":[],"mappings":"AAIA,OAAO,EAAE,MAAM,EAAE,MAAM,SAAS,CAAC;AAEjC,OAAO,EAAE,eAAe,EAAE,MAAM,6BAA6B,CAAC;AAC9D,OAAO,EAAE,aAAa,EAAE,MAAM,yBAAyB,CAAC;AAexD,wBAAgB,oBAAoB,CAClC,eAAe,EAAE,eAAe,EAChC,aAAa,EAAE,aAAa,GAC3B,MAAM,CAmJR"}

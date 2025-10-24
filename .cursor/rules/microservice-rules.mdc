@@ -1,0 +1,188 @@
+---
+description: Quy tắc coding cho microservice project - đảm bảo consistency và best practices
+alwaysApply: true
+---
+
+# Microservice Project Rules
+
+## IMPORTANT: Always Apply These Rules
+**This file contains the coding standards and architecture guidelines for this microservice project. ALL code changes, new features, and modifications MUST follow these rules. Always reference this file when making any changes to the codebase.**
+
+## Project Overview
+This is a TypeScript microservice architecture project with the following structure:
+- `services/` - All microservices (user, auth, email, etc.)
+- `client/` - Frontend applications
+- `.cursor/` - Cursor IDE rules and configuration
+- Each service runs on port 6XXX (6001, 6002, 6003, etc.)
+
+## Database Architecture
+- Each service has 3 separate databases: `dev`, `pro`, `test`
+- Database naming: `{service-name}-{environment}` (e.g., `user-service-dev`)
+- Test databases are reset after each test case and don't persist data
+- Use PostgreSQL with Prisma ORM
+
+## Service Communication
+- Services communicate directly via HTTP REST API calls
+- No API Gateway - direct service-to-service communication
+- Use environment variables for service discovery
+- Implement proper error handling and retry logic
+
+## Technology Stack
+- **Language**: TypeScript
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **ORM**: Prisma
+- **Database**: PostgreSQL
+- **Containerization**: Docker
+- **Authentication**: JWT
+- **Testing**: Jest
+
+## Code Standards
+
+### TypeScript
+- Use strict TypeScript configuration
+- Define interfaces for all data models
+- Use type guards and proper error handling
+- Prefer async/await over Promises
+- Use proper return types for all functions
+
+### Project Structure
+```
+services/{service-name}/
+├── src/
+│   ├── controllers/     # Request handlers
+│   ├── services/        # Business logic
+│   ├── models/          # Data models
+│   ├── middleware/      # Custom middleware
+│   ├── routes/          # API routes
+│   ├── utils/           # Utility functions
+│   └── index.ts         # Entry point
+├── prisma/
+│   ├── schema.prisma    # Database schema
+│   └── migrations/      # Database migrations
+├── tests/               # Test files
+├── package.json
+├── Dockerfile
+└── .env
+```
+
+### API Design
+- Use RESTful conventions
+- Return consistent JSON responses
+- Use proper HTTP status codes
+- Implement proper error responses
+- Include request/response validation
+
+### Database
+- Use Prisma for database operations
+- Create migrations for schema changes
+- Use transactions for complex operations
+- Implement proper indexing
+- Use environment-specific database connections
+
+### Error Handling
+- Use try-catch blocks for async operations
+- Create custom error classes
+- Log errors properly
+- Return user-friendly error messages
+- Implement proper HTTP status codes
+
+### Security
+- Validate all inputs
+- Use JWT for authentication
+- Implement rate limiting
+- Use environment variables for secrets
+- Sanitize user inputs
+
+### Testing
+- Write unit tests for business logic
+- Write integration tests for API endpoints
+- Use test database for testing
+- Mock external service calls
+- Aim for high test coverage
+
+## Service-Specific Rules
+
+### User Service (Port 6001)
+- Handle user CRUD operations
+- Manage user profiles and preferences
+- Validate user data
+- Communicate with Auth Service for authentication
+
+### Auth Service (Port 6002)
+- Handle JWT token generation and validation
+- Manage login/logout functionality
+- Implement password hashing
+- Communicate with Email Service for verification
+
+### Email Service (Port 6003)
+- Send transactional emails
+- Manage email templates
+- Handle email queuing
+- Support multiple email providers
+
+## Development Workflow
+1. Create feature branch
+2. Implement changes with tests
+3. Run linting and type checking
+4. Run tests
+5. Create pull request
+6. Deploy to dev environment
+7. Test in dev environment
+8. Deploy to production
+
+## Environment Configuration
+- Use `.env` files for environment variables
+- Never commit secrets to version control
+- Use different configurations for dev/pro/test
+- Validate required environment variables on startup
+
+## Docker
+- Each service should have its own Dockerfile
+- Use multi-stage builds for optimization
+- Use docker-compose for local development
+- Implement health checks
+- Use proper base images
+
+## Code Quality
+- Use ESLint and Prettier
+- Follow consistent naming conventions
+- Write self-documenting code
+- Use meaningful variable and function names
+- Add comments for complex logic
+- Keep functions small and focused
+
+## Performance
+- Implement proper caching strategies
+- Use database connection pooling
+- Optimize database queries
+- Implement proper logging levels
+- Monitor service performance
+
+## Monitoring
+- Implement health check endpoints
+- Use structured logging
+- Monitor service dependencies
+- Track API response times
+- Alert on errors and failures
+
+## Code Review Checklist
+Before committing any code, ensure:
+- [ ] Follows TypeScript strict mode
+- [ ] Implements proper error handling
+- [ ] Includes appropriate tests
+- [ ] Uses correct HTTP status codes
+- [ ] Validates all inputs
+- [ ] Follows naming conventions
+- [ ] Includes proper logging
+- [ ] Uses environment variables for configuration
+- [ ] Implements proper database transactions
+- [ ] Follows service communication patterns
+
+## Enforcement
+- All code must pass ESLint and Prettier checks
+- All tests must pass before deployment
+- Database migrations must be reviewed
+- Service communication must follow established patterns
+- Security best practices must be implemented
+- Performance considerations must be addressed

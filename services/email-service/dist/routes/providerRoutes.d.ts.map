@@ -1,0 +1,1 @@
+{"version":3,"file":"providerRoutes.d.ts","sourceRoot":"","sources":["../../src/routes/providerRoutes.ts"],"names":[],"mappings":"AAIA,OAAO,EAAE,MAAM,EAAE,MAAM,SAAS,CAAC;AAEjC,OAAO,EAAE,eAAe,EAAE,MAAM,6BAA6B,CAAC;AAC9D,OAAO,EAAE,aAAa,EAAE,MAAM,yBAAyB,CAAC;AAWxD,wBAAgB,oBAAoB,CAClC,eAAe,EAAE,eAAe,EAChC,aAAa,EAAE,aAAa,GAC3B,MAAM,CAqIR"}
