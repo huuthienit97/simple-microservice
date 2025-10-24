@@ -95,6 +95,9 @@ temp/
 ehthumbs.db
 Thumbs.db
 
+# Cursor IDE
+.cursor/
+
 # Database
 *.db
 *.sqlite
